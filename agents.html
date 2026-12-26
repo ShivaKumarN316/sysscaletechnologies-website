@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agents | SYS Scale Technologies India Pvt Ltd.</title>
+  <meta name="description" content="Browse our catalog of autonomous AI agents: Support, SDR, Legal, Healthcare, Real Estate, Logistics, IT Helpdesk, Finance, Recruiting, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .filter-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      border-radius: 2rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .coming-soon {
+      opacity: 0.7;
+    }
+    .coming-soon .agent-btn {
+      background: #e2e8f0;
+      color: var(--slate);
+      cursor: not-allowed;
+    }
+    .coming-soon .agent-btn:hover {
+      background: #e2e8f0;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+    }
+    .empty-state h3 { color: var(--primary); margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">SYS<span>Scale</span></a>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="agents.html" style="color:var(--primary);font-weight:600;">Agents</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="trial.html">Free Trial</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="trial.html" class="btn btn-primary btn-lg">Start Free Trial</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="hero" style="padding:3rem 0 2rem;">
+    <div class="container">
+      <h1>Our AI Agents</h1>
+      <p style="color:var(--text-muted);max-width:600px;">Autonomous software workers that own business outcomes. Filter by category or view all agents.</p>
+    </div>
+  </section>
+
+  <!-- Filter + Grid -->
+  <section class="agent-section" style="padding-top:1rem;">
+    <div class="container">
+      <div class="filter-group" id="filter-group">
+        <!-- Filter buttons injected by JS -->
+      </div>
+      <div class="agent-grid" id="agent-grid">
+        <!-- Agents injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">SYS<span>Scale</span></div>
+          <p class="footer-desc">AI agents that own outcomes — not just assist.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="trial.html">Free Trial</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Trial Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 SYS Scale Technologies India Pvt Ltd. All rights reserved.</div>
+        <div style="display:flex;gap:1.5rem;">
+          <a href="mailto:hello@sysscale.in" style="color:#94a3b8;">hello@sysscale.in</a>
+          <a href="https://wa.me/91XXXXXXXXXX" style="color:#94a3b8;">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/agents-data.js"></script>
+  <script>
+    // Build filter buttons
+    const categories = ['all', ...new Set(AGENT_CATALOG.map(a => a.category))];
+    const filterGroup = document.getElementById('filter-group');
+    const grid = document.getElementById('agent-grid');
+
+    function renderGrid(category) {
+      const agents = category === 'all' ? AGENT_CATALOG : getAgentsByCategory(category);
+      grid.innerHTML = agents.map(renderAgentCard).join('');
+    }
+
+    // Create filter buttons
+    filterGroup.innerHTML = categories.map(cat => {
+      const label = cat === 'all' ? 'All Agents' : cat.charAt(0).toUpperCase() + cat.slice(1);
+      return `<button class="filter-btn ${cat === 'all' ? 'active' : ''}" data-cat="${cat}">${label}</button>`;
+    }).join('');
+
+    // Initial render
+    renderGrid('all');
+
+    // Filter click handlers
+    filterGroup.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGrid(btn.dataset.cat);
+      });
+    });
+  </script>
+</body>
+</html>
